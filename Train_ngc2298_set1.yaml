@@ -1,0 +1,66 @@
+# configs/base_config.yaml
+seed: 42
+device: "cuda:3"
+iccd_lst: [6,7,8,9,11,12,13,14,15,16,17,18,19,20,22,23,24,25]
+use_amp: false 
+
+pre_train:
+  data_path: 
+  save_path: 
+  batch_size: 16
+  
+  epochs: 200
+  lr: 3e-4
+  weight_decay: 1e-5
+  min_lr: 1e-6
+  warmup_epochs: 6
+
+  early_stop_patience: 20
+  early_stop_threshold: 1e-4
+  checkpoint_interval: 20
+  finetune_patience: 20
+
+  fisher_samples: 100 
+
+test:
+  data_path: 
+  save_path: 
+  psfex_dir: 
+
+
+finetune:
+  data_path: 
+  psfex_psf_path: 
+  save_path: 
+  pretrained_model_dir: 
+
+  epochs: 50
+  lr: 2e-5
+  batch_size: 16
+  weight_decay: 1e-6
+  min_lr: 1e-7
+
+  warmup_epochs: 5
+  scheduler_patience: 3
+
+  grad_accum_steps: 1
+  max_grad_norm: 1.0
+
+  freeze_layers:
+    encoder: 2  
+    # decoder: 1  
+
+  loss_weights:
+    kld: 0.01
+
+  early_stop_patience: 15
+  early_stop_threshold: 1e-5
+  checkpoint_interval: 5
+  finetune_patience: 5
+
+finetune_test:
+  data_path: 
+  save_path:
+  psfex_dir: 
+
+
